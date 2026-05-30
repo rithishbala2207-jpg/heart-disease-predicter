@@ -1,0 +1,65 @@
+# HEART DISEASE PREDICTION PROJECT WORKFLOW
+
+This document outlines the workflow and technology stack used in the Heart Disease Prediction project.
+
+---
+
+## 🚀 PROJECT WORKFLOW
+
+1.  **Data Generation & Collection (`generate_data.py`)**  
+    The project starts with raw data. In this phase, a synthetic dataset is created using Python to simulate real-world Heart Disease UCI records.  
+    - Role: Ensuring stable and high-quality training data.
+
+2.  **Model Training & Pipeline Building (`train_model.py`)**  
+    The raw data is processed through a robust Machine Learning pipeline. This involves:
+    - **Preprocessing:** Handling missing values (Imputation) and encoding categorical labels (One-Hot Encoding).
+    - **Modeling:** Training a Random Forest Classifier to identify patterns between patient metrics and heart health.
+    - **Serialization:** Saving the trained pipeline for later use.
+
+3.  **Model Testing & Validation (`test_model.py`)**  
+    A standalone script to verify the accuracy and confidence of the saved model using specific test profiles.
+
+4.  **Web API Implementation (`app.py`)**  
+    A Flask server acts as the bridge between the ML model and the end-user. It:
+    - Loads the trained model.
+    - Expects JSON input from the frontend.
+    - Preprocesses the incoming data to match the model's training format.
+    - Returns real-time predictions and confidence scores.
+
+5.  **Frontend Interface (static/templates)**  
+    A user-friendly web interface where users can input their medical data and receive instant risk analysis.
+
+---
+
+## 🛠️ LIBRARY USAGE IN OUR PROJECT
+
+### 1. `joblib`
+Used for **Model Persistence**. While the current implementation uses `pickle`, `joblib` is the industry standard for Scikit-Learn pipelines because it efficiently handles large NumPy arrays.
+- **Project Usage:** `joblib.dump(model, 'heart_model.pkl')` to save and `joblib.load()` to retrieve the model in the Flask app.
+
+### 2. `flask`
+The **Web Framework** for our application.
+- **Project Usage:** Used in `app.py` to create the server, define routes (`/` and `/predict`), and handle POST requests containing patient data.
+
+### 3. `pandas`
+The **Data Manipulation** powerhouse.
+- **Project Usage:** Used across all scripts to create DataFrames, read CSV files, select specific features, and ensure the data structure matches what the model expects.
+
+### 4. `numpy`
+Provides support for **Multidimensional Arrays** and mathematical operations.
+- **Project Usage:** Often used in conjunction with Pandas for handling 'Not-a-Number' (NaN) values and high-performance numerical conversions in the background of Scikit-learn.
+
+### 5. `scikit-learn`
+The core **Machine Learning** engine.
+- **Project Usage:** Used for:
+    - `RandomForestClassifier`: The primary algorithm.
+    - `Pipeline`: To bundle preprocessing and modeling steps together.
+    - `ColumnTransformer`, `SimpleImputer`, and `OneHotEncoder` for data cleaning.
+
+### 6. `seaborn` & `matplotlib`
+Specialized for **Data Visualization** and Analytics. 
+- **Project Usage:** These are used for exploratory data analysis (EDA) to find correlations between health markers (e.g., age vs. cholesterol) or to visualize model performance using Heatmaps and Confusion Matrices.
+
+---
+
+*Note: For maximum performance and reliability in deployment, it is recommended to use "joblib" for saving large machine learning models.*

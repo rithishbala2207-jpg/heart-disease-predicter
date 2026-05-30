@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction System</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Heart Disease Prediction</h1>
+            <p>Advanced AI-powered medical diagnostic assessment</p>
+        </header>
+
+        <div class="card">
+            <form id="predictionForm">
+                <div class="form-grid">
+                    <!-- Age -->
+                    <div class="form-group">
+                        <label for="age">Patient Age</label>
+                        <input type="number" id="age" name="age" placeholder="e.g., 45" required min="1" max="120">
+                    </div>
+
+                    <!-- Sex -->
+                    <div class="form-group">
+                        <label for="sex">Gender</label>
+                        <select id="sex" name="sex" required>
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <!-- Dataset (Origin) -->
+                    <div class="form-group">
+                        <label for="dataset">Medical Origin (Dataset)</label>
+                        <select id="dataset" name="dataset" required>
+                            <option value="" disabled selected>Select Origin</option>
+                            <option value="Cleveland">Cleveland Clinic Foundation</option>
+                            <option value="Hungary">Hungarian Institute of Cardiology</option>
+                            <option value="Switzerland">Switzerland (Bern)</option>
+                            <option value="Long Beach VA">Long Beach VA Medical Center</option>
+                        </select>
+                    </div>
+
+                    <!-- CP (Chest Pain Type) -->
+                    <div class="form-group">
+                        <label for="cp">Chest Pain Type</label>
+                        <select id="cp" name="cp" required>
+                            <option value="" disabled selected>Select Chest Pain Type</option>
+                            <option value="typical angina">Typical Angina</option>
+                            <option value="atypical angina">Atypical Angina</option>
+                            <option value="non-anginal pain">Non-Anginal Pain</option>
+                            <option value="asymptomatic">Asymptomatic</option>
+                        </select>
+                    </div>
+
+                    <!-- Trestbps (Resting BP) -->
+                    <div class="form-group">
+                        <label for="trestbps">Resting Blood Pressure (mm Hg)</label>
+                        <input type="number" id="trestbps" name="trestbps" placeholder="e.g., 120" required min="50" max="250">
+                    </div>
+
+                    <!-- Chol (Cholesterol) -->
+                    <div class="form-group">
+                        <label for="chol">Serum Cholesterol (mg/dl)</label>
+                        <input type="number" id="chol" name="chol" placeholder="e.g., 200" required min="50" max="600">
+                    </div>
+
+                    <!-- FBS (Fasting Blood Sugar > 120 mg/dl) -->
+                    <div class="form-group">
+                        <label for="fbs">Fasting Blood Sugar > 120 mg/dl?</label>
+                        <select id="fbs" name="fbs" required>
+                            <option value="" disabled selected>Select Option</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <!-- Restecg (Electrocardiographic Results) -->
+                    <div class="form-group">
+                        <label for="restecg">Resting Electrocardiographic Results</label>
+                        <select id="restecg" name="restecg" required>
+                            <option value="" disabled selected>Select Result</option>
+                            <option value="normal">Normal</option>
+                            <option value="st-t abnormality">ST-T Wave Abnormality</option>
+                            <option value="lv hypertrophy">Probable Left Ventricular Hypertrophy</option>
+                        </select>
+                    </div>
+
+                    <!-- Thalch (Max Heart Rate) -->
+                    <div class="form-group">
+                        <label for="thalch">Maximum Heart Rate Achieved</label>
+                        <input type="number" id="thalch" name="thalch" placeholder="e.g., 150" required min="50" max="250">
+                    </div>
+
+                    <!-- Exang (Exercise Induced Angina) -->
+                    <div class="form-group">
+                        <label for="exang">Exercise Induced Angina?</label>
+                        <select id="exang" name="exang" required>
+                            <option value="" disabled selected>Select Option</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <!-- Oldpeak (ST depression) -->
+                    <div class="form-group">
+                        <label for="oldpeak">ST depression induced by exercise (oldpeak)</label>
+                        <input type="number" id="oldpeak" name="oldpeak" step="0.1" placeholder="e.g., 1.5" required min="0" max="10">
+                    </div>
+
+                    <!-- Slope (ST segment slope) -->
+                    <div class="form-group">
+                        <label for="slope">Slope of peak exercise ST segment</label>
+                        <select id="slope" name="slope" required>
+                            <option value="" disabled selected>Select Slope</option>
+                            <option value="upsloping">Upsloping</option>
+                            <option value="flat">Flat</option>
+                            <option value="downsloping">Downsloping</option>
+                        </select>
+                    </div>
+
+                    <!-- CA (Number of major vessels) -->
+                    <div class="form-group">
+                        <label for="ca">Number of major vessels (0-3)</label>
+                        <input type="number" id="ca" name="ca" placeholder="0 - 3" required min="0" max="3">
+                    </div>
+
+                    <!-- Thal (Thalassemia) -->
+                    <div class="form-group">
+                        <label for="thal">Thalassemia Result</label>
+                        <select id="thal" name="thal" required>
+                            <option value="" disabled selected>Select Result</option>
+                            <option value="normal">Normal</option>
+                            <option value="fixed defect">Fixed Defect</option>
+                            <option value="reversable defect">Reversible Defect</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Predict Heart Disease Status</button>
+            </form>
+
+            <div class="loader" id="loader"></div>
+
+            <div class="result-section" id="resultSection">
+                <div class="result-card" id="resultCard">
+                    <h2 id="predictionResult"></h2>
+                    <p>Confidence Probability: <strong id="predictionProb"></strong></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 Heart Health AI. For informational purposes only. Consult a doctor for medical advice.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
